@@ -1,5 +1,24 @@
 <?php 
 
+function validerVelo($data) {
+    $erreurs = [];
+
+    $modele = trim($data["modele"] ?? "");
+    $reference = trim($data["reference"] ?? "");
+    $prix = $data["prix_jour"] ?? "";
+    
+    if (mb_strlen($modele) < 2 || mb_strlen($modele) > 40) {
+        $erreurs[] = "Le modèle doit contenir entre 2 et 40 caractères.";
+    }
+    if (!preg_match('/^VEL-[0-9]{3}$/D', $reference)) {
+        $erreurs[] = "La référence doit respecter le format VEL-000.";
+    }
+    if (!ctype_digit((string)$prix) || $prix < 1000 || $prix > 50000) {
+        $erreurs[] = "Le prix doit être un entier entre 1000 et 50000.";
+    }
+    return $erreurs;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST"){
     $modele = $_POST["modele"];
     $reference = $_POST["reference"];
