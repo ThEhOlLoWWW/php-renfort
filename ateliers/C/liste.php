@@ -10,10 +10,21 @@ $velos = $stmt->fetchAll();
 
 ?>
 
-<ul>
-    <?php foreach ($velos as $velo): ?>
-        <li><?= htmlspecialchars($velo["modele"]) ?></li>
-        <li><?= htmlspecialchars($velo["reference"]) ?></li>
-        <li><?= htmlspecialchars($velo["prix_jour"]) ?></li>
-    <?php endforeach; ?>
-</ul>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Modele</th>
+            <th>Reference</th>
+            <th>PrixJour</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($velos as $velo): ?>
+            <tr>
+                <td><?= htmlspecialchars($velo["modele"]) ?></td>
+                <td><?= htmlspecialchars($velo["reference"]) ?></td>
+                <td><?= htmlspecialchars($velo["prix_jour"]) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
